@@ -68,6 +68,13 @@ func makeParseTimeTests() []parseTimeTest {
 	for _, badDay := range []string{"9", "009", "00", "32", "3x", ""} {
 		addBad(fmt.Sprintf("2020-06-%sT18:53:52Z", badDay))
 	}
+	// A day that exists in some months but not in the month given is invalid
+	for _, badDate := range []string{"2021-02-29", "2020-02-30", "2020-02-31", "2020-04-31", "2020-06-31", "2020-09-31", "2020-11-31"} {
+		addBad(badDate + "T18:53:52Z")
+	}
+	for _, goodDate := range []string{"2020-02-29", "2020-01-31", "2020-04-30", "2020-12-31"} {
+		addGood(goodDate + "T18:53:52Z")
+	}
 	for _, badHour := range []string{"018", "24", "1x", ""} {
 		addBad(fmt.Sprintf("2020-06-09T%s:53:52Z", badHour))
 	}
