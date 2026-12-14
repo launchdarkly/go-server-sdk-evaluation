@@ -288,6 +288,25 @@ func TestExperimentBucketing(t *testing.T) {
 		assert.False(t, inExperiment)
 	})
 
+	t.Run("when context kind is not found and all weights are zero, last bucket is chosen but inExperiment is false",
+		func(t *testing.T) {
+			context := ldcontext.NewWithKind("rightkind", "key")
+			experiment := baseExperiment
+			experiment.Variations = []ldmodel.WeightedVariation{
+				{Variation: 0, Weight: 0},
+				{Variation: 1, Weight: 0},
+			}
+
+			variationIndex, inExperiment, err := makeEvalScope(context).variationOrRolloutResult(
+				ldmodel.VariationOrRollout{Rollout: experiment},
+				"flagkey",
+				"salt",
+			)
+			assert.NoError(t, err)
+			assert.Equal(t, 1, variationIndex)
+			assert.False(t, inExperiment)
+		})
+
 	t.Run("secondary key is ignored, even if enabled in the evaluator", func(t *testing.T) {
 		for _, p := range makeBucketingTestParamsForExperiments() {
 			t.Run(p.description(), func(t *testing.T) {
