@@ -85,6 +85,12 @@ func parseRFC3339TimeUTC(s string) (time.Time, bool) {
 		}
 	}
 
+	// time.Date normalizes a day that is past the end of the month (such as February 30th)
+	// into the following month instead of rejecting it, so check for that explicitly.
+	if time.Date(year, time.Month(month), day, 0, 0, 0, 0, time.UTC).Day() != day {
+		return time.Time{}, false
+	}
+
 	t := time.Date(year, time.Month(month), day, hour, minute, second, nanos, time.UTC)
 	if tzOffsetSeconds != 0 {
 		t = t.Add(time.Second * time.Duration(tzOffsetSeconds))
