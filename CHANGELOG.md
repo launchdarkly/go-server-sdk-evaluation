@@ -2,6 +2,13 @@
 
 All notable changes to the project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org).
 
+## [3.2.3](https://github.com/launchdarkly/go-server-sdk-evaluation/compare/v3.2.2...v3.2.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* Keep inExperiment false when a context without the rollout's kind falls back to the last bucket ([#96](https://github.com/launchdarkly/go-server-sdk-evaluation/issues/96)) ([53aff62](https://github.com/launchdarkly/go-server-sdk-evaluation/commit/53aff62059ac7713aec7ae19bee11ef7e8a39892))
+
 ## [3.2.2](https://github.com/launchdarkly/go-server-sdk-evaluation/compare/v3.2.1...v3.2.2) (2026-11-18)
 
 
